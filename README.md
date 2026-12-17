@@ -2,6 +2,14 @@
 
 Base de infraestrutura que uso para publicar meus sistemas (Mangr, Integra Teens e Acampamento TeensIBP) na **Oracle Cloud Infrastructure**, dentro do plano **Always Free**.
 
+## De onde surgiu a ideia
+
+Eu tinha três sistemas para publicar (Mangr, Integra Teens e Acampamento). Pagar um servidor para cada projeto pequeno não fazia sentido, e as outras opções gratuitas que avaliei dormem sem uso ou prendem o código ao provedor.
+
+## Que problema resolve
+
+Publicar um projeto novo deixa de ser uma tarde de configuração. A máquina nasce por script, já com Docker, firewall e HTTPS, e cada sistema entra como mais um container.
+
 ## Objetivo
 
 Rodar produção com custo próximo de zero, sem prender os projetos a um provedor: a mesma imagem Docker roda em desenvolvimento e em produção.
@@ -38,6 +46,10 @@ Rodar produção com custo próximo de zero, sem prender os projetos a um proved
 - **Caddy em vez de nginx + certbot:** certificado e renovação automáticos com um arquivo de poucas linhas.
 - **Sem Kubernetes:** a escala atual não justifica o custo operacional.
 - **Segurança:** banco sem porta exposta, segredos fora do repositório, chaves OCI só na máquina local.
+
+### Dificuldade no caminho
+
+A Oracle quase nunca tem máquina ARM gratuita disponível. Em vez de ficar tentando pelo painel, escrevi um script que passa por todos os domínios de disponibilidade e insiste até conseguir. Depois disso ficou fácil recriar tudo do zero quando algo quebra.
 
 ## Autor
 
